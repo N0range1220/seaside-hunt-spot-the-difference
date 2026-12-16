@@ -266,7 +266,10 @@ export class SpotGame {
       const age = (now - f.born) / 900;
       ctx.font = "bold 20px system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillStyle = f.bad ? `rgba(230,69,69,${1 - age})` : `rgba(14,159,110,${1 - age})`;
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = `rgba(10,16,40,${0.55 * (1 - age)})`;
+      ctx.strokeText(f.text, f.x, f.y - age * 26);
+      ctx.fillStyle = f.bad ? `rgba(255,110,110,${1 - age})` : `rgba(60,255,180,${1 - age})`;
       ctx.fillText(f.text, f.x, f.y - age * 26);
     }
   }
@@ -295,7 +298,7 @@ export class SpotGame {
     requestAnimationFrame((t) => this.frame(t));
   }
 
-  // Deterministic staged states for screenshots (?shot=cover|park|sunset|win|start).
+  // Deterministic staged states for screenshots (?shot=cover|seaside|sunset|win|start).
   applyShot(name) {
     const stage = (levelIndex, foundCount, timeLeft, misses, score, hint) => {
       this.startLevel(levelIndex);
@@ -317,16 +320,16 @@ export class SpotGame {
       this.syncHud();
     };
     if (name === "cover") {
-      stage(0, 3, 96, 1, 275, false);
-      this.setMessage("Found: The big sail changed color. 4 to go.");
-    } else if (name === "park") {
+      stage(0, 3, 104, 1, 275, false);
+      this.setMessage("Found: The stall awning changed color. 5 to go.");
+    } else if (name === "seaside" || name === "park") {
       stage(1, 4, 74, 2, 350, true);
       this.setMessage("Hint used — 2 left. Watch the dashed ring.");
     } else if (name === "sunset") {
       stage(2, 5, 38, 3, 425, false);
-      this.setMessage("Found: An extra bird appeared. 4 to go — hurry!");
+      this.setMessage("Found: An extra bird appeared. 7 to go — hurry!");
     } else if (name === "win") {
-      stage(0, 7, 63, 1, 1015, false);
+      stage(0, 8, 63, 1, 1090, false);
       this.phase = "clear";
       this.dom.clearTitle.textContent = "Level Clear!";
       this.dom.clearStars.textContent = "★★☆";
