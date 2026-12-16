@@ -33,22 +33,30 @@ Entry for the make.fun bounty **"Make the best spot the difference game"**
 
 | Level | Scene | Differences | Time |
 |-------|-------|-------------|------|
-| 1 | Seaside Morning | 7 | 2:30 |
-| 2 | Park Afternoon | 8 | 2:30 |
-| 3 | Sunset Harbor | 9 | 3:00 |
+| 1 | Lantern Night Market | 8 | 2:40 |
+| 2 | Seaside Morning | 10 | 3:00 |
+| 3 | Sunset Harbor | 12 | 3:30 |
 
-Differences mix missing items, extra items, color swaps and count changes
-(two apples vanish), hidden among identical decoys — spare clouds, shells,
-waves and bushes — so a quick glance is never enough.
+Each scene is painted in layers — gradient skies with sun/moon glow,
+silhouetted rooftops and headlands, midground strings of bunting and
+lanterns or boats and a lighthouse, and foreground stalls or beach props
+with soft shadows. Differences mix missing items, extra items, color
+swaps, shape changes (a full moon turns crescent) and count changes
+(two string lights go dark), hidden among identical decoys — spare
+clouds, shells, waves, jars and starfields — so a quick glance is never
+enough. Difference circles never overlap, so every click is unambiguous.
 
 ## Screenshots
 
 `screenshots/` holds four real renders of the game in a browser:
 
-1. `01-cover.jpg` — Level 1 mid-hunt: three differences ringed, four still
-   to find, counter and clock in frame.
-2. `02-park.jpg` — Level 2 with a hint ring showing.
-3. `03-sunset.jpg` — Level 3 under time pressure, five found.
+1. `01-cover.jpg` — Level 1, the lantern night market mid-hunt: the moon,
+   the hero lantern and the stall awning ringed, five still to find,
+   counter and clock in frame.
+2. `02-seaside.jpg` — Level 2 with a hint ring showing around the extra
+   bird.
+3. `03-sunset.jpg` — Level 3 under time pressure: lighthouse beam, sun
+   reflection on the water, five found, seven to go.
 4. `04-clear.jpg` — the Level Clear screen with stars and score.
 
 ## Repository layout
@@ -86,4 +94,4 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 Staged screenshot states are built in for reproducible captures:
-`?shot=cover`, `?shot=park`, `?shot=sunset`, `?shot=win`, `?shot=start`.
+`?shot=cover`, `?shot=seaside`, `?shot=sunset`, `?shot=win`, `?shot=start`.
