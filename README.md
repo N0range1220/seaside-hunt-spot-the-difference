@@ -19,7 +19,9 @@ Entry for the make.fun bounty **"Make the best spot the difference game"**
   **Enter** or **Space** marks it, **H** uses a hint, **R** restarts the
   level, **1–3** switch levels.
 - A correct click rings the difference on both pictures, adds 100 points
-  and pops a "+100". A wrong click flashes a red ✕, costs 25 points and
+  and pops a "+100". Finds chained within 8 seconds build a **combo**:
+  each extra link adds +25 (up to +100) and the pop shows "Combo ×N".
+  A wrong click breaks the combo, flashes a red ✕, costs 25 points and
   **3 seconds** off the clock.
 - Each level is a countdown. The time bar turns amber, then red and
   pulsing, as the clock runs low. Finishing early pays a time bonus of
@@ -41,7 +43,8 @@ Each scene is painted in layers — gradient skies with sun/moon glow,
 silhouetted rooftops and headlands, midground strings of bunting and
 lanterns or boats and a lighthouse, and foreground stalls or beach props
 with soft shadows. Differences mix missing items, extra items, color
-swaps, shape changes (a full moon turns crescent) and count changes
+swaps, shape changes (a full moon turns crescent; the setting sun
+shrinks and starts sparkling on the water) and count changes
 (two string lights go dark), hidden among identical decoys — spare
 clouds, shells, waves, jars and starfields — so a quick glance is never
 enough. Difference circles never overlap, so every click is unambiguous.
