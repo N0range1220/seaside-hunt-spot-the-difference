@@ -30,6 +30,8 @@ export class SpotGame {
     this.hintUntil = 0;
     this.missMark = null;
     this.floaters = [];
+    this.streak = 0;
+    this.lastFindAt = 0;
     this.phase = "start"; // start | playing | clear | failed | finished
     this.timeLeft = 0;
     this.lastTick = 0;
@@ -114,6 +116,8 @@ export class SpotGame {
     this.hintDiff = null;
     this.missMark = null;
     this.floaters = [];
+    this.streak = 0;
+    this.lastFindAt = 0;
     this.timeLeft = lv.timeLimit;
     this.phase = "playing";
     this.frozen = false;
@@ -141,15 +145,27 @@ export class SpotGame {
     if (hit) {
       this.found.add(hit.id);
       this.popById.set(hit.id, now);
-      this.score += FIND_POINTS;
-      this.floaters.push({ x: hit.x, y: hit.y - hit.r, text: `+${FIND_POINTS}`, born: now });
+      this.streak = now - this.lastFindAt <= 8000 ? this.streak + 1 : 1;
+      this.lastFindAt = now;
+      const points = FIND_POINTS + Math.min(100, (this.streak - 1) * 25);
+      this.score += points;
+      this.floaters.push({
+        x: hit.x,
+        y: hit.y - hit.r,
+        text: this.streak > 1 ? `+${points} Combo ×${this.streak}` : `+${points}`,
+        born: now,
+      });
       this.sfx.find();
       if (this.remaining() === 0) {
         this.clearLevel();
       } else {
-        this.setMessage(`Found: ${hit.label}. ${this.remaining()} to go.`);
+        this.setMessage(
+          `Found: ${hit.label}. ${this.remaining()} to go.` +
+            (this.streak > 1 ? ` Combo ×${this.streak}!` : ""),
+        );
       }
     } else {
+      this.streak = 0;
       this.misses += 1;
       this.score = Math.max(0, this.score - MISS_POINTS);
       this.timeLeft = Math.max(0, this.timeLeft - MISS_TIME_PENALTY);
@@ -327,7 +343,7 @@ export class SpotGame {
       this.setMessage("Hint used — 2 left. Watch the dashed ring.");
     } else if (name === "sunset") {
       stage(2, 5, 38, 3, 425, false);
-      this.setMessage("Found: An extra bird appeared. 7 to go — hurry!");
+      this.setMessage("Found: The big sail changed color. 7 to go — hurry!");
     } else if (name === "win") {
       stage(0, 8, 63, 1, 1090, false);
       this.phase = "clear";

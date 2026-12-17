@@ -627,11 +627,12 @@ function paintBeachProps(ctx, variant, has, theme) {
   tri(ctx, 448, 356, 465, 356, 456, 345, "#e8a94f");
   tri(ctx, 485, 356, 502, 356, 493, 345, "#e8a94f");
   tri(ctx, 456, 345, 456, 334, 466, 339, "#ff6b6b");
-  tri(ctx, 493, 345, 493, 334, 503, 339, "#4ecdc4");
+  tri(ctx, 493, 345, 493, 334, 503, 339, B && has("castle-flag") ? "#ffd93d" : "#4ecdc4");
   box(ctx, 470, 380, 10, 14, "#c98d45");
   ellipse(ctx, 475, 398, 30, 5, "rgba(120,80,30,.2)");
 
-  // standing gull decoy
+  // standing gull (missing in B when gull-gone is a difference)
+  if (!(B && has("gull-gone"))) {
   ellipse(ctx, 146, 334, 12, 7, "#ffffff");
   disc(ctx, 157, 328, 5, "#ffffff");
   tri(ctx, 162, 328, 170, 330, 162, 332, "#f2b544");
@@ -644,18 +645,24 @@ function paintBeachProps(ctx, variant, has, theme) {
   ctx.moveTo(150, 340);
   ctx.lineTo(150, 347);
   ctx.stroke();
+  }
 
-  // shells, starfish, grass tufts (identical decoys)
+  // shells, starfish, grass tufts (starfish color is a sunset difference)
+  if (B && has("coconut-extra")) {
+    disc(ctx, 50, 320, 5.5, sunset ? "#4a3560" : "#8a5a33");
+    disc(ctx, 38, 324, 4.5, sunset ? "#4a3560" : "#8a5a33");
+  }
   disc(ctx, 176, 406, 5, "#fff");
   disc(ctx, 530, 384, 5, "#ffd9d2");
   disc(ctx, 130, 398, 4, "#fff");
   disc(ctx, 516, 404, 4, "#fff");
-  ctx.fillStyle = "#ffb37a";
+  const starCol = B && has("starfish-color") ? "#9b59d0" : "#ffb37a";
+  ctx.fillStyle = starCol;
   for (let i = 0; i < 5; i++) {
     const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
-    ellipse(ctx, 240 + Math.cos(a) * 6, 408 + Math.sin(a) * 4, 4, 2.6, "#ffb37a");
+    ellipse(ctx, 240 + Math.cos(a) * 6, 408 + Math.sin(a) * 4, 4, 2.6, starCol);
   }
-  disc(ctx, 240, 408, 3, "#ff9f57");
+  disc(ctx, 240, 408, 3, B && has("starfish-color") ? "#7d3fb8" : "#ff9f57");
   ctx.strokeStyle = sunset ? "#3c5a4a" : "#2e9e5b";
   ctx.lineWidth = 2.2;
   for (const gx of [24, 540]) {
@@ -682,9 +689,15 @@ function paintSeaside(ctx, level, variant, has) {
         glow(ctx, x, y, 9, "rgba(255,246,201,.5)");
       }
     }
-    glow(ctx, 280, 228, 96, "rgba(255,190,100,.5)");
-    disc(ctx, 280, 228, 34, "#ffd27a");
-    disc(ctx, 280, 228, 28, "#ffe3a3");
+    if (B && has("sun-shrink")) {
+      glow(ctx, 280, 240, 62, "rgba(255,190,100,.45)");
+      disc(ctx, 280, 240, 24, "#ffd27a");
+      disc(ctx, 280, 240, 19, "#ffe3a3");
+    } else {
+      glow(ctx, 280, 228, 96, "rgba(255,190,100,.5)");
+      disc(ctx, 280, 228, 34, "#ffd27a");
+      disc(ctx, 280, 228, 28, "#ffe3a3");
+    }
   } else {
     // sun with soft rays
     glow(ctx, 70, 62, 84, "rgba(255,217,77,.45)");
@@ -712,7 +725,7 @@ function paintSeaside(ctx, level, variant, has) {
   paintCloud(ctx, 160, 64, 1, tint);
   if (!(B && has("cloud-gone"))) paintCloud(ctx, 392, 66, 1.05, tint);
   paintCloud(ctx, 300, 34, 0.6, tint);
-  paintCloud(ctx, 496, 36, 0.55, tint);
+  if (!(B && has("cloud-small-gone"))) paintCloud(ctx, 496, 36, 0.55, tint);
   paintCloud(ctx, 60, 150, 0.5, tint);
 
   const birdCol = sunset ? "#33244d" : "#2f4a63";
@@ -720,15 +733,33 @@ function paintSeaside(ctx, level, variant, has) {
   if (B && has("bird-extra")) paintBird(ctx, 112, 88, birdCol);
   paintBird(ctx, 452, 52, birdCol, 0.85);
   paintBird(ctx, 340, 140, birdCol, 0.7);
+  if (B && has("bird-flock")) {
+    paintBird(ctx, 368, 128, birdCol, 0.65);
+    paintBird(ctx, 318, 154, birdCol, 0.6);
+  }
 
   paintSea(ctx, theme);
+  if (sunset && B && has("sun-reflection")) {
+    const rrnd = seeded(7);
+    ctx.strokeStyle = "rgba(255,224,150,.85)";
+    ctx.lineCap = "round";
+    for (let i = 0; i < 7; i++) {
+      const y = 254 + i * 7;
+      const w = 16 + i * 5 + rrnd() * 8;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(280 - w / 2 + (rrnd() - 0.5) * 8, y);
+      ctx.lineTo(280 + w / 2 + (rrnd() - 0.5) * 8, y);
+      ctx.stroke();
+    }
+  }
   // distant decoy boat silhouette
   ctx.fillStyle = sunset ? "rgba(60,40,80,.8)" : "rgba(70,110,150,.7)";
   tri(ctx, 44, 252, 68, 252, 60, 258, sunset ? "rgba(60,40,80,.8)" : "rgba(70,110,150,.7)");
   tri(ctx, 56, 238, 56, 250, 66, 250, sunset ? "rgba(60,40,80,.8)" : "rgba(70,110,150,.7)");
 
   paintBoat(ctx, B && has("sail-color") ? "#3f7fe0" : "#ffffff", theme);
-  if (B && has("boat-extra")) paintSmallBoat(ctx, 322, 250);
+  if (B && has("boat-extra")) paintSmallBoat(ctx, sunset ? 120 : 322, sunset ? 262 : 250);
   paintLighthouse(
     ctx,
     B && has("flag-color") ? "#3f7fe0" : "#ff7a59",
